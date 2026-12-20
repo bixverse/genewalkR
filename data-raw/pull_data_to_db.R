@@ -139,4 +139,5 @@ DBI::dbDisconnect(con, shutdown = TRUE)
 
 db_path_zip = sprintf("%s.zip", db_path)
 
-zip(path.expand(db_path_zip), path.expand(db_path))
+# -j: no absolute path in the archive
+zip(path.expand(db_path_zip), path.expand(db_path), flags = "-r9Xj")

@@ -15,15 +15,15 @@ Genes are Ensembl IDs throughout (`ENSG...`), human only.
 | `get_gene_info()` | `ensembl_id`, `symbol`, `biotype` | ~79k |
 | `get_gene_ontology_info()` | `go_id`, `go_name`, `name_space` | ~48k |
 | `get_gene_ontology_hierarchy()` | `from`, `to`, `relationship` | ~74k |
-| `get_gene_to_go()` | `from` (gene), `to` (GO term) | ~289k |
+| `get_gene_to_go()` | `from` (gene), `to` (GO term) | ~291k |
 | `get_reactome_info()` | `reactome_id`, `reactome_name` | ~2.9k |
 | `get_reactome_hierarchy(relationship)` | `from`, `to`, `relationship` | ~26k total |
-| `get_gene_to_reactome()` | `from` (gene), `to` (pathway) | ~49k |
+| `get_gene_to_reactome()` | `from` (gene), `to` (pathway) | ~51k |
 
 `get_reactome_hierarchy()` filters on `relationship`, any of `"child_of"`,
 `"descendant_of"`, `"parent_of"`, `"ancestor_of"`. The default returns all four:
 every direct edge twice (`child_of` and `parent_of` are the same 2.9k pairs
-reversed) plus the 9.9k ancestor-descendant pairs, also twice. For an
+reversed) plus the 10k ancestor-descendant pairs, also twice. For an
 undirected graph take one direct relationship. `GeneWalkGenerator` uses `"parent_of"`, the
 metapath2vec and diffusion profile vignettes `"child_of"`.
 
@@ -37,11 +37,11 @@ metapath2vec and diffusion profile vignettes `"child_of"`.
 | Getter | Extra columns | Rows | Filters |
 |---|---|---|---|
 | `get_interactions_combined()` | logical `intact`, `pc`, `reactome`, `signor`, `string` per source | ~2.0M | none |
-| `get_interactions_string(threshold)` | `string_score`, `string_high_quality` | ~13M | `string_score >= threshold` |
+| `get_interactions_string(threshold)` | `string_score`, `string_high_quality` | ~10.5M | `string_score >= threshold` |
 | `get_interactions_intact(threshold, physical_interactions)` | `intact_score`, `physical_association` | ~1.2M | score threshold, physical only |
 | `get_interactions_pc()` | `type` | ~1.8M | none |
-| `get_interactions_reactome()` | `interaction_type` | ~54k | none |
-| `get_interactions_signor()` | `interaction_type` | ~38k | none |
+| `get_interactions_reactome()` | `interaction_type` | ~58k | none |
+| `get_interactions_signor()` | `interaction_type` | ~39k | none |
 
 `pc` is PathwayCommons. Pull full STRING only if you mean it; use a threshold.
 

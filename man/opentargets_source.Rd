@@ -7,6 +7,6 @@
 OpenTargets Data Source
 }
 \details{
-The data is extracted from the OpenTargets release \code{26.03}
+The data is extracted from the OpenTargets release \code{26.12}
 }
 \keyword{internal}

@@ -5,7 +5,7 @@
 \title{print Method for EmbedDrift object}
 \usage{
 ## S7 method for class <genewalkR::EmbedDrift>
-print(x, ...)
+\special{print(x, ...)}
 }
 \arguments{
 \item{x}{An object of class \code{EmbedDrift}.}
