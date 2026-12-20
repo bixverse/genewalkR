@@ -21,7 +21,7 @@ generate_profiles(
 - object:
 
   A `DiffusionProfiles` object, see
-  [`DiffusionProfiles()`](https://gregorlueg.github.io/genewalkR/reference/DiffusionProfiles.md).
+  [`DiffusionProfiles()`](https://bixverse.github.io/genewalkR/reference/DiffusionProfiles.md).
 
 - seeds:
 
@@ -31,7 +31,7 @@ generate_profiles(
 - diffusion_profile_params:
 
   Named list. The PageRank parameters, see
-  [`params_diffusion_profiles()`](https://gregorlueg.github.io/genewalkR/reference/params_diffusion_profiles.md).
+  [`params_diffusion_profiles()`](https://bixverse.github.io/genewalkR/reference/params_diffusion_profiles.md).
 
 - .verbose:
 

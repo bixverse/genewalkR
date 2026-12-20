@@ -198,7 +198,7 @@ gene_gene <- get_interactions_reactome()[, .(
 #> Downloading database...
 #> Download complete
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpD0iDsx/duckdb
+#> ℹ /tmp/RtmpYdlZPo/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -210,7 +210,7 @@ gene_pathway <- get_gene_to_reactome()[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpD0iDsx/duckdb
+#> ℹ /tmp/RtmpYdlZPo/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -222,7 +222,7 @@ pathway_pathway <- get_reactome_hierarchy("child_of")[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpD0iDsx/duckdb
+#> ℹ /tmp/RtmpYdlZPo/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -254,8 +254,8 @@ nodes <- rbind(
 nodes[, .N, by = type]
 #>         type     N
 #>       <char> <int>
-#> 1:      gene 11490
-#> 2:   pathway  2883
+#> 1:      gene 11604
+#> 2:   pathway  2889
 #> 3: signature     2
 ```
 
@@ -263,7 +263,7 @@ The PageRank keeps parallel edges, so an edge listed twice gets twice
 the transition weight. [`unique()`](https://rdrr.io/r/base/unique.html)
 won’t catch it here: Reactome lists many gene pairs as both `A-B` and
 `B-A`, which is the same edge in an undirected graph.
-[`dedup_edges()`](https://gregorlueg.github.io/genewalkR/reference/dedup_edges.md)
+[`dedup_edges()`](https://bixverse.github.io/genewalkR/reference/dedup_edges.md)
 handles that and tells you where the duplicates were.
 
 ``` r
@@ -271,11 +271,11 @@ handles that and tells you where the duplicates were.
 edges <- rbind(gene_gene, gene_pathway, pathway_pathway, signature_edges) %>%
   .[from != to] %>%
   dedup_edges(node_dt = nodes)
-#> Removed 27112 duplicate edge(s):
-#>   gene-gene: 27112
+#> Removed 28976 duplicate edge(s):
+#>   gene-gene: 28976
 
 nrow(edges)
-#> [1] 78268
+#> [1] 80820
 ```
 
 For readable output, the pathway names. A few pathway ids in the
@@ -288,7 +288,7 @@ pathway_labels <- get_reactome_info()[, .(
   label = as.character(reactome_name)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpD0iDsx/duckdb
+#> ℹ /tmp/RtmpYdlZPo/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -320,11 +320,11 @@ tictoc <- system.time(
     seeds = c("MYC_targets", "random", pathways)
   )
 )
-#> Generated 2885 diffusion profile(s) over 14375 nodes.
+#> Generated 2891 diffusion profile(s) over 14495 nodes.
 
 tictoc
 #>    user  system elapsed 
-#>  68.889   0.507  18.072
+#>  70.036   0.495  18.393
 ```
 
 A few seconds. Blazingly fast.
@@ -346,25 +346,35 @@ top_mass <- function(seed, n = 8L) {
 top_mass("MYC_targets")
 #>                                                          pathway    mass
 #>                                                           <char>   <num>
-#> 1:                                 mRNA Splicing - Major Pathway 0.00884
-#> 2:                                Dengue Virus-Host Interactions 0.00574
-#> 3:                                          mRNA Polyadenylation 0.00521
-#> 4: Major pathway of rRNA processing in the nucleolus and cytosol 0.00482
-#> 5:           Interconversion of nucleotide di- and triphosphates 0.00433
-#> 6:                                      Neutrophil degranulation 0.00359
+#> 1:                                 mRNA Splicing - Major Pathway 0.00876
+#> 2:                                Dengue Virus-Host Interactions 0.00573
+#> 3:                                          mRNA Polyadenylation 0.00517
+#> 4: Major pathway of rRNA processing in the nucleolus and cytosol 0.00483
+#> 5:           Interconversion of nucleotide di- and triphosphates 0.00427
+#> 6:                                      Neutrophil degranulation 0.00361
 #> 7:                  rRNA modification in the nucleus and cytosol 0.00259
-#> 8:                   Regulation of expression of SLITs and ROBOs 0.00250
+#> 8:                   Regulation of expression of SLITs and ROBOs 0.00247
 top_mass("random")
-#>                                                        pathway    mass
-#>                                                         <char>   <num>
-#> 1:                               Generic Transcription Pathway 0.01180
-#> 2:         Expression and translocation of olfactory receptors 0.01010
-#> 3:                                              Keratinization 0.00504
-#> 4:                                    Neutrophil degranulation 0.00412
-#> 5: Antigen processing: Ubiquitination & Proteasome degradation 0.00387
-#> 6:                         Formation of the cornified envelope 0.00334
-#> 7:                                 Olfactory Signaling Pathway 0.00229
-#> 8:                                    Stimuli-sensing channels 0.00199
+#>                                                                     pathway
+#>                                                                      <char>
+#> 1:                      Expression and translocation of olfactory receptors
+#> 2:                                                 Neutrophil degranulation
+#> 3: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+#> 4:                                            Generic Transcription Pathway
+#> 5:              Antigen processing: Ubiquitination & Proteasome degradation
+#> 6:                                                  Sphingolipid catabolism
+#> 7:                                            G alpha (i) signalling events
+#> 8:                                                  RAB geranylgeranylation
+#>       mass
+#>      <num>
+#> 1: 0.01680
+#> 2: 0.00531
+#> 3: 0.00466
+#> 4: 0.00395
+#> 5: 0.00386
+#> 6: 0.00306
+#> 7: 0.00302
+#> 8: 0.00299
 ```
 
 MYC targets land on mRNA splicing, rRNA processing and nucleotide
@@ -398,33 +408,33 @@ closest("MYC_targets")
 #>                                                       <char>    <num>
 #> 1:                                   Pyrimidine biosynthesis    0.826
 #> 2:                5-Phosphoribose 1-diphosphate biosynthesis    0.835
-#> 3:       Interconversion of nucleotide di- and triphosphates    0.886
-#> 4:                             mRNA Splicing - Major Pathway    0.886
-#> 5:                                      mRNA Polyadenylation    0.896
+#> 3:                             mRNA Splicing - Major Pathway    0.887
+#> 4:       Interconversion of nucleotide di- and triphosphates    0.888
+#> 5:                                      mRNA Polyadenylation    0.897
 #> 6:                                  Metabolism of polyamines    0.898
 #> 7: Defective HPRT1 disrupts guanine and hypoxanthine salvage    0.902
-#> 8:                              Folding of actin by CCT/TriC    0.911
+#> 8:                              Folding of actin by CCT/TriC    0.912
 closest("random")
-#>                                                                     pathway
-#>                                                                      <char>
-#> 1: Defective SLC35A2 causes congenital disorder of glycosylation 2M (CDG2M)
-#> 2:                                           Defective ABCA12 causes ARCI4B
-#> 3:                                             Intestinal hexose absorption
-#> 4:                                          Defective PAPSS2 causes SEMD-PA
-#> 5:                            Organic anion transport by SLC22 transporters
-#> 6:                                            Generic Transcription Pathway
-#> 7:                                    Synthesis of UDP-N-acetyl-glucosamine
-#> 8:                                             Sulfide oxidation to sulfate
+#>                                                                   pathway
+#>                                                                    <char>
+#> 1:                                               Pyrophosphate hydrolysis
+#> 2:                                                Sphingolipid catabolism
+#> 3:                    Expression and translocation of olfactory receptors
+#> 4:                                            Olfactory Signaling Pathway
+#> 5:                                                   Melanin biosynthesis
+#> 6:                                           Sulfide oxidation to sulfate
+#> 7:                                                         GABA synthesis
+#> 8: Tandem of pore domain in a weak inwardly rectifying K+ channels (TWIK)
 #>    distance
 #>       <num>
 #> 1:    0.853
-#> 2:    0.853
-#> 3:    0.865
-#> 4:    0.884
-#> 5:    0.884
-#> 6:    0.907
-#> 7:    0.913
-#> 8:    0.914
+#> 2:    0.870
+#> 3:    0.876
+#> 4:    0.886
+#> 5:    0.889
+#> 6:    0.908
+#> 7:    0.916
+#> 8:    0.925
 ```
 
 The hubs are gone. For MYC you get pyrimidine and PRPP biosynthesis,
@@ -500,11 +510,11 @@ metric_check <- lapply(
 metric_check
 #>         metric auroc_myc auroc_random top20_myc top20_random top20_median_size
 #>         <char>     <num>        <num>     <int>        <int>             <num>
-#> 1: correlation     0.974        0.723        12            0              23.5
-#> 2:      cosine     0.975        0.730        12            0              29.0
-#> 3:          l1     0.911        0.628        10            2              42.0
-#> 4:          l2     0.853        0.765        15            4              78.0
-#> 5:    canberra     0.772        0.533         5            2              11.0
+#> 1: correlation     0.975        0.680        12            0              23.5
+#> 2:      cosine     0.975        0.687        13            0              29.5
+#> 3:          l1     0.912        0.605        10            2              44.0
+#> 4:          l2     0.855        0.763        14            5              82.5
+#> 5:    canberra     0.789        0.535         5            1              12.0
 median(ora[pathway %in% pathways, size])
 #> [1] 11
 ```

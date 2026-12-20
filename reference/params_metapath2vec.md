@@ -1,7 +1,7 @@
 # Wrapper function for the metapath2vec parameters
 
 Parameters for
-[`metapath2vec()`](https://gregorlueg.github.io/genewalkR/reference/metapath2vec.md).
+[`metapath2vec()`](https://bixverse.github.io/genewalkR/reference/metapath2vec.md).
 There is no `p` or `q`: metapath walks are first-order and follow the
 schema, not a biased return/explore rule.
 

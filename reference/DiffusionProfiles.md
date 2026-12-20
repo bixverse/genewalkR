@@ -71,7 +71,7 @@ An initialised `DiffusionProfiles` object.
 - profiles:
 
   Numeric matrix of nodes x seeds. `NULL` until
-  [`generate_profiles()`](https://gregorlueg.github.io/genewalkR/reference/generate_profiles.md)
+  [`generate_profiles()`](https://bixverse.github.io/genewalkR/reference/generate_profiles.md)
   is called.
 
 - params:

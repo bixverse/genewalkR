@@ -52,7 +52,7 @@ gene_gene <- get_interactions_reactome()[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp0vzWhb/duckdb
+#> ℹ /tmp/RtmpEsen1s/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -64,7 +64,7 @@ gene_pathway <- get_gene_to_reactome()[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp0vzWhb/duckdb
+#> ℹ /tmp/RtmpEsen1s/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -76,7 +76,7 @@ pathway_pathway <- get_reactome_hierarchy("child_of")[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp0vzWhb/duckdb
+#> ℹ /tmp/RtmpEsen1s/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -103,10 +103,10 @@ nodes <- rbind(
 nodes[, .N, by = type]
 #>       type     N
 #>     <char> <int>
-#> 1:    gene 11490
-#> 2: pathway  2883
+#> 1:    gene 11604
+#> 2: pathway  2889
 nrow(edges)
-#> [1] 102888
+#> [1] 107258
 ```
 
 metapath2vec wants two tables: the edges with `from` and `to` (and
@@ -127,7 +127,7 @@ node_labels <- rbind(
   )]
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp0vzWhb/duckdb
+#> ℹ /tmp/RtmpEsen1s/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -135,7 +135,7 @@ node_labels <- rbind(
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp0vzWhb/duckdb
+#> ℹ /tmp/RtmpEsen1s/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -167,16 +167,16 @@ bad_schema <- metapath2vec(
 #> Warning in metapath2vec(graph_dt = edges, node_dt = nodes, metapath = c("gene",
 #> : Walks reach 15% of the requested length on average (6.0 of 40). The metapath
 #> hits dead ends in the graph, check the schema.
-#> 161 nodes were never visited by a walk and were removed.
+#> 156 nodes were never visited by a walk and were removed.
 
 bad_stats <- attr(bad_schema, "walk_stats")
 str(bad_stats)
 #> List of 6
-#>  $ start_nodes: int 11490
-#>  $ attempted  : int 57450
-#>  $ truncated  : int 57214
-#>  $ dropped    : int 90
-#>  $ mean_length: num 6.05
+#>  $ start_nodes: int 11604
+#>  $ attempted  : int 58020
+#>  $ truncated  : int 57796
+#>  $ dropped    : int 85
+#>  $ mean_length: num 6.02
 #>  $ walk_length: int 40
 ```
 
@@ -213,10 +213,10 @@ gpg <- metapath2vec(
 
 str(attr(gpg, "walk_stats"))
 #> List of 6
-#>  $ start_nodes: int 11490
-#>  $ attempted  : int 229800
-#>  $ truncated  : int 360
-#>  $ dropped    : int 360
+#>  $ start_nodes: int 11604
+#>  $ attempted  : int 232080
+#>  $ truncated  : int 340
+#>  $ dropped    : int 340
 #>  $ mean_length: num 41
 #>  $ walk_length: int 41
 
@@ -286,7 +286,7 @@ gene_top_level <- merge(
 gene_top_level <- gene_top_level[, if (.N == 1L) .SD, by = gene]
 
 nrow(gene_top_level)
-#> [1] 6508
+#> [1] 6574
 ```
 
 The score is kNN purity: for each gene, the share of its 10 nearest
@@ -325,10 +325,10 @@ purity <- data.table(
 purity
 #>                                method knn_purity
 #>                                <char>      <num>
-#> 1:                           node2vec  0.7749500
-#> 2:   metapath2vec (gene-pathway-gene)  0.7427000
-#> 3: metapath2vec++ (gene-pathway-gene)  0.7437500
-#> 4:                             random  0.0850795
+#> 1:                           node2vec  0.7848000
+#> 2:   metapath2vec (gene-pathway-gene)  0.7421000
+#> 3: metapath2vec++ (gene-pathway-gene)  0.7389500
+#> 4:                             random  0.0854885
 ```
 
 All three are miles above random and within a few points of each other.
@@ -362,38 +362,38 @@ tp53 <- node_labels[label == "TP53", id][1]
 nearest(gpg, tp53, n = 15L)
 #>                  id cosine    type
 #>              <char>  <num>  <char>
-#>  1:   R-HSA-9723905  0.940 pathway
-#>  2:   R-HSA-6804754  0.887 pathway
-#>  3:     R-HSA-69895  0.853 pathway
-#>  4:    R-HSA-111448  0.835 pathway
-#>  5:   R-HSA-9988426  0.809 pathway
-#>  6:    R-HSA-139915  0.783 pathway
-#>  7:   R-HSA-6804116  0.751 pathway
-#>  8:   R-HSA-6803207  0.735 pathway
-#>  9:   R-HSA-2559584  0.729 pathway
-#> 10: ENSG00000118900  0.726    gene
-#> 11: ENSG00000161642  0.723    gene
-#> 12: ENSG00000149948  0.720    gene
-#> 13: ENSG00000111875  0.717    gene
-#> 14: ENSG00000169372  0.712    gene
-#> 15: ENSG00000099991  0.708    gene
+#>  1:   R-HSA-9723905  0.938 pathway
+#>  2:     R-HSA-69895  0.887 pathway
+#>  3:    R-HSA-111448  0.856 pathway
+#>  4:   R-HSA-6804754  0.855 pathway
+#>  5: ENSG00000161642  0.818    gene
+#>  6:    R-HSA-139915  0.803 pathway
+#>  7:   R-HSA-6804116  0.791 pathway
+#>  8:   R-HSA-9988426  0.787 pathway
+#>  9: ENSG00000116017  0.779    gene
+#> 10:   R-HSA-6803207  0.760 pathway
+#> 11: ENSG00000124762  0.746    gene
+#> 12:   R-HSA-8941855  0.744 pathway
+#> 13: ENSG00000140836  0.738    gene
+#> 14: ENSG00000090097  0.735    gene
+#> 15: ENSG00000141682  0.733    gene
 #>                                                                         label
 #>                                                                        <char>
 #>  1: Loss of function of TP53 in cancer due to loss of tetramerization ability
-#>  2:                                             Regulation of TP53 Expression
-#>  3:                 Transcriptional  activation of  cell cycle inhibitor p21 
-#>  4:                      Activation of NOXA and translocation to mitochondria
-#>  5:                 Negative transcriptional regulation of urea cycle enzymes
+#>  2:                 Transcriptional  activation of  cell cycle inhibitor p21 
+#>  3:                      Activation of NOXA and translocation to mitochondria
+#>  4:                                             Regulation of TP53 Expression
+#>  5:                                                                   ZNF385A
 #>  6:                      Activation of PUMA and translocation to mitochondria
 #>  7:    TP53 Regulates Transcription of Genes Involved in G1 Cell Cycle Arrest
-#>  8:           TP53 Regulates Transcription of Caspase Activators and Caspases
-#>  9:            Formation of Senescence-Associated Heterochromatin Foci (SAHF)
-#> 10:                                                                      UBN1
-#> 11:                                                                   ZNF385A
-#> 12:                                                                     HMGA2
-#> 13:                                                                     ASF1A
-#> 14:                                                                     CRADD
-#> 15:                                                                    CABIN1
+#>  8:                 Negative transcriptional regulation of urea cycle enzymes
+#>  9:                                                                    ARID3A
+#> 10:           TP53 Regulates Transcription of Caspase Activators and Caspases
+#> 11:                                                                    CDKN1A
+#> 12:                                      RUNX3 regulates CDKN1A transcription
+#> 13:                                                                     ZFHX3
+#> 14:                                                                     PCBP4
+#> 15:                                                                    PMAIP1
 ```
 
 ### Pathway embeddings
@@ -417,14 +417,14 @@ pgp <- metapath2vec(
 #> Warning in metapath2vec(graph_dt = edges, node_dt = nodes, metapath =
 #> c("pathway", : 19.8% of walks were dropped: their 'pathway' start node has no
 #> 'gene' neighbour. Check the metapath against the graph.
-#> 610 nodes were never visited by a walk and were removed.
+#> 601 nodes were never visited by a walk and were removed.
 
 str(attr(pgp, "walk_stats"))
 #> List of 6
-#>  $ start_nodes: int 2883
-#>  $ attempted  : int 57660
-#>  $ truncated  : int 11440
-#>  $ dropped    : int 11440
+#>  $ start_nodes: int 2889
+#>  $ attempted  : int 57780
+#>  $ truncated  : int 11460
+#>  $ dropped    : int 11460
 #>  $ mean_length: num 41
 #>  $ walk_length: int 41
 ```
@@ -434,7 +434,7 @@ higher-level pathways with no directly annotated genes, same story as
 above. No walk ever touches those pathways, so all they’d have is their
 random initialisation. The same goes for genes with interactions only,
 since this schema never uses the gene-gene edges.
-[`metapath2vec()`](https://gregorlueg.github.io/genewalkR/reference/metapath2vec.md)
+[`metapath2vec()`](https://bixverse.github.io/genewalkR/reference/metapath2vec.md)
 removes such nodes by default and lists them in the `unvisited_nodes`
 attribute (set `filter_unvisited = FALSE` if you want the rows anyway):
 
@@ -445,10 +445,10 @@ unvisited <- attr(pgp, "unvisited_nodes")
 nodes[id %in% unvisited, .N, by = type]
 #>       type     N
 #>     <char> <int>
-#> 1:    gene    38
-#> 2: pathway   572
+#> 1:    gene    28
+#> 2: pathway   573
 dim(pgp)
-#> [1] 13763    32
+#> [1] 13892    32
 
 pathway_ids <- intersect(rownames(pgp), nodes[type == "pathway", id])
 ```
@@ -464,28 +464,28 @@ tnfr1 <- node_labels[label == "TNFR1-induced proapoptotic signaling", id][1]
 nearest(pgp[pathway_ids, ], tnfr1)
 #>                id cosine    type
 #>            <char>  <num>  <char>
-#>  1: R-HSA-5357905  0.919 pathway
-#>  2: R-HSA-5357956  0.909 pathway
-#>  3: R-HSA-9693928  0.907 pathway
-#>  4: R-HSA-9013957  0.850 pathway
-#>  5:  R-HSA-933543  0.848 pathway
-#>  6: R-HSA-9692913  0.843 pathway
-#>  7: R-HSA-5218900  0.843 pathway
-#>  8:   R-HSA-75157  0.841 pathway
-#>  9: R-HSA-3371378  0.841 pathway
-#> 10: R-HSA-9686347  0.830 pathway
-#>                                                                         label
-#>                                                                        <char>
-#>  1:                                             Regulation of TNFR1 signaling
-#>  2:                                TNFR1-induced NF-kappa-B signaling pathway
-#>  3:                               Defective RIPK1-mediated regulated necrosis
-#>  4:                      TLR3-mediated TICAM1-dependent programmed cell death
-#>  5: NF-kB activation through FADD/RIP-1 pathway mediated by caspase-8 and -10
-#>  6:                      SARS-CoV-1-mediated effects on programmed cell death
-#>  7:                                               CASP8 activity is inhibited
-#>  8:                                                     FasL/ CD95L signaling
-#>  9:                                                      Regulation by c-FLIP
-#> 10:                 Microbial modulation of RIPK1-mediated regulated necrosis
+#>  1: R-HSA-5357956  0.914 pathway
+#>  2: R-HSA-5357905  0.884 pathway
+#>  3: R-HSA-9693928  0.877 pathway
+#>  4:   R-HSA-75893  0.852 pathway
+#>  5:   R-HSA-75157  0.852 pathway
+#>  6: R-HSA-9692913  0.845 pathway
+#>  7:   R-HSA-69416  0.841 pathway
+#>  8: R-HSA-3371378  0.840 pathway
+#>  9: R-HSA-5218900  0.836 pathway
+#> 10: R-HSA-9686347  0.814 pathway
+#>                                                         label
+#>                                                        <char>
+#>  1:                TNFR1-induced NF-kappa-B signaling pathway
+#>  2:                             Regulation of TNFR1 signaling
+#>  3:               Defective RIPK1-mediated regulated necrosis
+#>  4:                                             TNF signaling
+#>  5:                                     FasL/ CD95L signaling
+#>  6:      SARS-CoV-1-mediated effects on programmed cell death
+#>  7:                              Dimerization of procaspase-8
+#>  8:                                      Regulation by c-FLIP
+#>  9:                               CASP8 activity is inhibited
+#> 10: Microbial modulation of RIPK1-mediated regulated necrosis
 ```
 
 A PCA over the pathway rows, coloured by the eight largest top-level

@@ -24,7 +24,7 @@ generate_initial_embeddings(
 - object:
 
   An `EmbedDrift` object, see
-  [`EmbedDrift()`](https://gregorlueg.github.io/genewalkR/reference/EmbedDrift.md).
+  [`EmbedDrift()`](https://bixverse.github.io/genewalkR/reference/EmbedDrift.md).
 
 - embd_dim:
 
@@ -33,7 +33,7 @@ generate_initial_embeddings(
 - node2vec_params:
 
   Named list. Node2vec training parameters, see
-  [`params_node2vec()`](https://gregorlueg.github.io/genewalkR/reference/params_node2vec.md).
+  [`params_node2vec()`](https://bixverse.github.io/genewalkR/reference/params_node2vec.md).
 
 - directed:
 

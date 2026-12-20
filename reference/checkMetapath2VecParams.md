@@ -1,7 +1,7 @@
 # Check metapath2vec parameters
 
 Checkmate extension for the output of
-[`params_metapath2vec()`](https://gregorlueg.github.io/genewalkR/reference/params_metapath2vec.md).
+[`params_metapath2vec()`](https://bixverse.github.io/genewalkR/reference/params_metapath2vec.md).
 
 ## Usage
 

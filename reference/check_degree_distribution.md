@@ -15,4 +15,4 @@ check_degree_distribution(object)
 - object:
 
   The `GeneWalk` class, please see
-  [`GeneWalk()`](https://gregorlueg.github.io/genewalkR/reference/GeneWalk.md).
+  [`GeneWalk()`](https://bixverse.github.io/genewalkR/reference/GeneWalk.md).

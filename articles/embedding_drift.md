@@ -216,17 +216,17 @@ If you want to get the embeddings out, getters are provided:
 embd_ls <- get_embeddings(obj) # returns both matrices as a list.
 
 embd_ls$embd_1[1:5, 1:5]
-#>                dim_1      dim_2       dim_3       dim_4     dim_5
-#> bridge_001 0.4089105 -0.6524081 -0.11520451  0.21069649 0.4490276
-#> bridge_002 0.4361524 -0.6437712 -0.14074719  0.27060309 0.3993984
-#> comm2_000  0.6016365 -0.2734790 -0.03315716  0.21207637 0.2232761
-#> comm2_001  0.5292436 -0.3619192 -0.34267509 -0.09401883 0.5637585
-#> comm2_002  0.5578128 -0.3926173 -0.33609661 -0.00812754 0.5151930
+#>                dim_1      dim_2       dim_3        dim_4     dim_5
+#> bridge_001 0.4092558 -0.6472993 -0.10479173  0.202772856 0.4460925
+#> bridge_002 0.4397205 -0.6416695 -0.12625931  0.258345217 0.3947515
+#> comm2_000  0.5860115 -0.2946047 -0.03421522  0.238145202 0.2102591
+#> comm2_001  0.5207589 -0.3719524 -0.34651279 -0.081285968 0.5656385
+#> comm2_002  0.5442609 -0.3983506 -0.34506267 -0.002018814 0.5227660
 ```
 
 #### Calculating drift
 
-[`calculate_drift()`](https://gregorlueg.github.io/genewalkR/reference/calculate_drift.md)
+[`calculate_drift()`](https://bixverse.github.io/genewalkR/reference/calculate_drift.md)
 aligns the two embedding matrices via Procrustes and computes per-node
 cosine similarities.
 
@@ -238,11 +238,11 @@ stats <- get_stats(obj)
 stats
 #>             node cosine_similarity node_status
 #>           <char>             <num>      <char>
-#>   1:  bridge_001         0.7536834      shared
-#>   2:  bridge_002         0.6874602      shared
-#>   3:   comm2_000         0.9132590      shared
-#>   4:   comm2_001         0.9871662      shared
-#>   5:   comm2_002         0.9944666      shared
+#>   1:  bridge_001         0.7503734      shared
+#>   2:  bridge_002         0.6896193      shared
+#>   3:   comm2_000         0.9217065      shared
+#>   4:   comm2_001         0.9891810      shared
+#>   5:   comm2_002         0.9956116      shared
 #>  ---                                          
 #> 161: g2_only_000         1.1000000     g2_only
 #> 162: g2_only_001         1.1000000     g2_only

@@ -18,7 +18,7 @@ calculate_drift(object)
 - object:
 
   An `EmbedDrift` object, see
-  [`EmbedDrift()`](https://gregorlueg.github.io/genewalkR/reference/EmbedDrift.md).
+  [`EmbedDrift()`](https://bixverse.github.io/genewalkR/reference/EmbedDrift.md).
 
 ## Value
 

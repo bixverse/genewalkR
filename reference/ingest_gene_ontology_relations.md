@@ -13,7 +13,7 @@ ingest_gene_ontology_relations(obo_list)
 - obo_list:
 
   Named list. Output of
-  [`parse_gene_ontology()`](https://gregorlueg.github.io/genewalkR/reference/parse_gene_ontology.md)
+  [`parse_gene_ontology()`](https://bixverse.github.io/genewalkR/reference/parse_gene_ontology.md)
 
 ## Value
 

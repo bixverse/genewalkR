@@ -13,7 +13,7 @@ warns when more than 10% of walks are dropped or walks reach less than
 half the requested length on average: the schema does not fit the graph.
 Details are in the `walk_stats` attribute. A metapath over a single type
 warns as well; that is DeepWalk on a subgraph, so use
-[`node2vec()`](https://gregorlueg.github.io/genewalkR/reference/node2vec.md).
+[`node2vec()`](https://bixverse.github.io/genewalkR/reference/node2vec.md).
 
 ## Usage
 
@@ -56,7 +56,7 @@ metapath2vec(
 - metapath2vec_params:
 
   Named list. The training parameters, see
-  [`params_metapath2vec()`](https://gregorlueg.github.io/genewalkR/reference/params_metapath2vec.md).
+  [`params_metapath2vec()`](https://bixverse.github.io/genewalkR/reference/params_metapath2vec.md).
 
 - metapath_plus:
 

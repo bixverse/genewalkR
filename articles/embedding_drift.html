@@ -18,7 +18,7 @@
 <link href="embedding_drift_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Embedding Drift via node2vec">
-<meta property="og:image" content="https://gregorlueg.github.io/genewalkR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/genewalkR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">genewalkR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/genewalkR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/genewalkR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -77,7 +77,7 @@
       <p class="author">Gregor Lueg</p>
       <p class="date">2026-12-20</p>
 
-
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/genewalkR/blob/main/vignettes/embedding_drift.qmd" class="external-link"><code>vignettes/embedding_drift.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -92,7 +92,7 @@
 </h3>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/genewalkR/">genewalkR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/genewalkR/">genewalkR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Attaching package: 'data.table'</span></span>
@@ -255,12 +255,12 @@
 <code class="sourceCode R"><span><span class="va">embd_ls</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_embeddings.html">get_embeddings</a></span><span class="op">(</span><span class="va">obj</span><span class="op">)</span> <span class="co"># returns both matrices as a list.</span></span>
 <span></span>
 <span><span class="va">embd_ls</span><span class="op">$</span><span class="va">embd_1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span>
-<span><span class="co">#&gt;                dim_1      dim_2       dim_3       dim_4     dim_5</span></span>
-<span><span class="co">#&gt; bridge_001 0.4089105 -0.6524081 -0.11520451  0.21069649 0.4490276</span></span>
-<span><span class="co">#&gt; bridge_002 0.4361524 -0.6437712 -0.14074719  0.27060309 0.3993984</span></span>
-<span><span class="co">#&gt; comm2_000  0.6016365 -0.2734790 -0.03315716  0.21207637 0.2232761</span></span>
-<span><span class="co">#&gt; comm2_001  0.5292436 -0.3619192 -0.34267509 -0.09401883 0.5637585</span></span>
-<span><span class="co">#&gt; comm2_002  0.5578128 -0.3926173 -0.33609661 -0.00812754 0.5151930</span></span></code></pre></div>
+<span><span class="co">#&gt;                dim_1      dim_2       dim_3        dim_4     dim_5</span></span>
+<span><span class="co">#&gt; bridge_001 0.4092558 -0.6472993 -0.10479173  0.202772856 0.4460925</span></span>
+<span><span class="co">#&gt; bridge_002 0.4397205 -0.6416695 -0.12625931  0.258345217 0.3947515</span></span>
+<span><span class="co">#&gt; comm2_000  0.5860115 -0.2946047 -0.03421522  0.238145202 0.2102591</span></span>
+<span><span class="co">#&gt; comm2_001  0.5207589 -0.3719524 -0.34651279 -0.081285968 0.5656385</span></span>
+<span><span class="co">#&gt; comm2_002  0.5442609 -0.3983506 -0.34506267 -0.002018814 0.5227660</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="calculating-drift">Calculating drift<a class="anchor" aria-label="anchor" href="#calculating-drift"></a>
 </h4>
@@ -273,11 +273,11 @@
 <span><span class="va">stats</span></span>
 <span><span class="co">#&gt;             node cosine_similarity node_status</span></span>
 <span><span class="co">#&gt;           &lt;char&gt;             &lt;num&gt;      &lt;char&gt;</span></span>
-<span><span class="co">#&gt;   1:  bridge_001         0.7536834      shared</span></span>
-<span><span class="co">#&gt;   2:  bridge_002         0.6874602      shared</span></span>
-<span><span class="co">#&gt;   3:   comm2_000         0.9132590      shared</span></span>
-<span><span class="co">#&gt;   4:   comm2_001         0.9871662      shared</span></span>
-<span><span class="co">#&gt;   5:   comm2_002         0.9944666      shared</span></span>
+<span><span class="co">#&gt;   1:  bridge_001         0.7503734      shared</span></span>
+<span><span class="co">#&gt;   2:  bridge_002         0.6896193      shared</span></span>
+<span><span class="co">#&gt;   3:   comm2_000         0.9217065      shared</span></span>
+<span><span class="co">#&gt;   4:   comm2_001         0.9891810      shared</span></span>
+<span><span class="co">#&gt;   5:   comm2_002         0.9956116      shared</span></span>
 <span><span class="co">#&gt;  ---                                          </span></span>
 <span><span class="co">#&gt; 161: g2_only_000         1.1000000     g2_only</span></span>
 <span><span class="co">#&gt; 162: g2_only_001         1.1000000     g2_only</span></span>

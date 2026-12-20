@@ -4,7 +4,7 @@ Collapses duplicate edges into one. The constrained PageRank keeps
 parallel edges, so a pair listed twice (e.g. the same gene pair from two
 interaction sources, or `A-B` plus `B-A` in an undirected graph) gets
 twice the transition weight. Run this before
-[`DiffusionProfiles()`](https://gregorlueg.github.io/genewalkR/reference/DiffusionProfiles.md)
+[`DiffusionProfiles()`](https://bixverse.github.io/genewalkR/reference/DiffusionProfiles.md)
 unless that is what you want.
 
 ## Usage
@@ -41,7 +41,7 @@ dedup_edges(
   String. How to combine the weights of duplicates. One of
   `c("max", "sum", "mean")`. Ignored without a `"weight"` column.
   Defaults to `"max"`, matching the deduplication in
-  [`node2vec()`](https://gregorlueg.github.io/genewalkR/reference/node2vec.md).
+  [`node2vec()`](https://bixverse.github.io/genewalkR/reference/node2vec.md).
 
 - .verbose:
 

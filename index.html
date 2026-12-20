@@ -18,7 +18,7 @@
 <meta property="og:title" content="genewalkR">
 <meta name="description" content="node2vec-based and other graph-based analyses over biological networks in R powered by Rust.">
 <meta property="og:description" content="node2vec-based and other graph-based analyses over biological networks in R powered by Rust.">
-<meta property="og:image" content="https://gregorlueg.github.io/genewalkR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/genewalkR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">genewalkR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/genewalkR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/genewalkR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -76,73 +76,77 @@
 <img src="logo.png" class="logo" alt=""><h1 id="genewalkr-">genewalkR <a class="anchor" aria-label="anchor" href="#genewalkr-"></a>
 </h1>
 </div>
-<p><a href="https://github.com/GregorLueg/genewalkR/blob/main/DESCRIPTION" class="external-link"><img src="https://img.shields.io/github/r-package/v/GregorLueg/genewalkR?label=R_package&amp;color=orange" alt="r_package"></a> <a href="https://gregorlueg.r-universe.dev/genewalkR" class="external-link"><img src="https://gregorlueg.r-universe.dev/genewalkR/badges/version" alt="genewalkR status badge"></a> <a href="https://github.com/GregorLueg/genewalkR/actions/workflows/R-cmd-check.yml" class="external-link"><img src="https://github.com/GregorLueg/genewalkR/actions/workflows/R-cmd-check.yml/badge.svg" alt="CI"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a> <a href="https://gregorlueg.github.io/genewalkR/"><img src="https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github" alt="pkgdown"></a> <a href="https://extendr.github.io/extendr/extendr_api/" class="external-link"><img src="https://img.shields.io/badge/extendr-%5E0.9.0-276DC2" alt="extendr"></a></p>
+<p><a href="https://github.com/bixverse/genewalkR/blob/main/DESCRIPTION" class="external-link"><img src="https://img.shields.io/github/r-package/v/bixverse/genewalkR?label=R_package&amp;color=orange" alt="r_package"></a> <a href="https://bixverse.r-universe.dev/genewalkR" class="external-link"><img src="https://bixverse.r-universe.dev/genewalkR/badges/version" alt="genewalkR status badge"></a> <a href="https://github.com/bixverse/genewalkR/actions/workflows/R-cmd-check.yml" class="external-link"><img src="https://github.com/bixverse/genewalkR/actions/workflows/R-cmd-check.yml/badge.svg" alt="CI"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a> <a href="https://bixverse.github.io/genewalkR/"><img src="https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github" alt="pkgdown"></a> <a href="https://extendr.rs/extendr/extendr_api/" class="external-link"><img src="https://img.shields.io/badge/extendr-%5E0.9.0-276DC2" alt="extendr"></a></p>
+<p><strong>Rust-accelerated</strong> graph methods for computational biology in R: diffusion over networks, node2vec and metapath2vec embeddings, GeneWalk and embedding drift between two networks.</p>
 <div class="section level2">
-<h2 id="description">Description<a class="anchor" aria-label="anchor" href="#description"></a>
+<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>This package implements various computational biology methods based on graphs:</p>
+<div class="section level3">
+<h3 id="diffusion">Diffusion<a class="anchor" aria-label="anchor" href="#diffusion"></a>
+</h3>
 <ul>
-<li>More “simple” <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5860365/" class="external-link">diffusion algorithms of labels over networks</a> that have been translated into Rust for speed and reduced memory pressure.</li>
-<li>Methods leveraging <a href="https://arxiv.org/abs/1607.00653" class="external-link">node2vec</a>, a small graph neural network.</li>
-</ul>
-<p>For now, the following methods implemented:</p>
-<ul>
-<li>Various diffusion methods for “guilty-by-association” approaches, see <a href="https://pubmed.ncbi.nlm.nih.gov/16204126/" class="external-link">Tsuda et al.</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/21385051/" class="external-link">Vandin et al.</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5059623/" class="external-link">Bersanelli et al.</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2447538/" class="external-link">Mostafavi et al.</a>.</li>
-<li>Diffusion profiles from <a href="https://www.nature.com/articles/s41467-021-21770-8" class="external-link">Ruiz et al.</a>: one constrained personalised PageRank per seed over a heterogeneous graph, with sink node types and type weights, then distances between the profiles. See this <a href="https://gregorlueg.github.io/genewalkR/articles/diffusion_profiles.html">vignette</a>.</li>
-<li>General node2vec to generate embeddings, please see this <a href="https://gregorlueg.github.io/genewalkR/articles/node2vec.html">vignette</a>.</li>
 <li>
-<a href="https://ericdongyx.github.io/papers/KDD17-dong-chawla-swami-metapath2vec.pdf" class="external-link">metapath2vec</a> (and metapath2vec++), the extension of node2vec to heterogeneous graphs. Walks follow a metapath over node types, e.g. gene-pathway-gene. See this <a href="https://gregorlueg.github.io/genewalkR/articles/metapath2vec.html">vignette</a>.</li>
-<li>The GeneWalk approach from <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02264-8" class="external-link">Ietswaart et al.</a> (see GitHub <a href="https://github.com/churchmanlab/genewalk" class="external-link">here</a>). If you want to use this, please check out this <a href="https://gregorlueg.github.io/genewalkR/articles/genewalk.html">vignette</a>.</li>
-<li>A Gene context drift type approach akin to <a href="https://www.cell.com/cancer-cell/fulltext/S1535-6108(25)00255-7" class="external-link">Jassim et al.</a> Specifically the part of running node2vec over two networks, followed by Procruste alignment and identifying node embeddings that differ between the two networks, indicating a context drift for these nodes/genes. Details can be found in this <a href="https://gregorlueg.github.io/genewalkR/articles/embedding_drift.html">vignette</a>.</li>
+<strong>Label diffusion</strong> for “guilt-by-association” approaches, see <a href="https://pubmed.ncbi.nlm.nih.gov/16204126/" class="external-link">Tsuda et al.</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/21385051/" class="external-link">Vandin et al.</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5059623/" class="external-link">Bersanelli et al.</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2447538/" class="external-link">Mostafavi et al.</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5860365/" class="external-link">Picart-Armada et al.</a>. (<a href="https://bixverse.github.io/genewalkR/articles/diffusion.html">vignette</a>)</li>
+<li>
+<strong>Diffusion profiles</strong> from <a href="https://www.nature.com/articles/s41467-021-21770-8" class="external-link">Ruiz et al.</a>: one constrained personalised PageRank per seed over a heterogeneous graph, with sink node types and type weights, then distances between the profiles. (<a href="https://bixverse.github.io/genewalkR/articles/diffusion_profiles.html">vignette</a>)</li>
 </ul>
+</div>
+<div class="section level3">
+<h3 id="embeddings">Embeddings<a class="anchor" aria-label="anchor" href="#embeddings"></a>
+</h3>
+<ul>
+<li>
+<strong><a href="https://arxiv.org/abs/1607.00653" class="external-link">node2vec</a></strong> on any edge table. (<a href="https://bixverse.github.io/genewalkR/articles/node2vec.html">vignette</a>)</li>
+<li>
+<strong><a href="https://ericdongyx.github.io/papers/KDD17-dong-chawla-swami-metapath2vec.pdf" class="external-link">metapath2vec</a></strong> (and metapath2vec++), the extension of node2vec to heterogeneous graphs. Walks follow a metapath over node types, e.g. gene-pathway-gene. (<a href="https://bixverse.github.io/genewalkR/articles/metapath2vec.html">vignette</a>)</li>
+<li>
+<strong>GeneWalk</strong> from <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02264-8" class="external-link">Ietswaart et al.</a>, original code <a href="https://github.com/churchmanlab/genewalk" class="external-link">here</a>. (<a href="https://bixverse.github.io/genewalkR/articles/genewalk.html">vignette</a>)</li>
+<li>
+<strong>Embedding drift</strong> akin to <a href="https://www.cell.com/cancer-cell/fulltext/S1535-6108(25)00255-7" class="external-link">Jassim et al.</a>: node2vec over two networks, Procrustes alignment, then find the genes whose context differs between the two. (<a href="https://bixverse.github.io/genewalkR/articles/embedding_drift.html">vignette</a>)</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+</h3>
+<p>Genes, Gene Ontology, Reactome and interactions from STRING, IntAct, SIGNOR, Reactome and Pathway Commons come as a DuckDB file that downloads on first use. Updated the package? <code><a href="reference/reload_db.html">reload_db()</a></code> fetches the current data release.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You will need Rust on your system to have the package working. An installation guide is provided <a href="https://www.rust-lang.org/tools/install" class="external-link">here</a>. There is a bunch of further help written <a href="https://extendr.github.io/rextendr/index.html" class="external-link">here</a> by the rextendr guys in terms of Rust set up. (<code>genewalkR</code> uses rextendr to interface with Rust.)</p>
 <div class="section level3">
-<h3 id="setting-up-the-rust-toolchain">Setting up the Rust toolchain<a class="anchor" aria-label="anchor" href="#setting-up-the-rust-toolchain"></a>
+<h3 id="r-universe">r-universe<a class="anchor" aria-label="anchor" href="#r-universe"></a>
 </h3>
-<p>Steps for installation:</p>
-<ol style="list-style-type: decimal">
-<li>In the terminal, install <a href="https://www.rust-lang.org/tools/install" class="external-link">Rust</a>
-</li>
-</ol>
-<pre><code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>In R, install <a href="https://extendr.github.io/rextendr/index.html" class="external-link">rextendr</a>:</li>
-</ol>
-<pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"rextendr"</span><span class="op">)</span></span></code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Finally install genewalkR:</li>
-</ol>
-<pre><code><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"https://github.com/GregorLueg/genewalkR"</span><span class="op">)</span></span></code></pre>
+<p><a href="https://bixverse.r-universe.dev/genewalkR" class="external-link">r-universe.dev</a> has pre-compiled binaries of the latest release, so no Rust needed.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">'genewalkR'</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'https://bixverse.r-universe.dev'</span>, <span class="st">'https://cloud.r-project.org'</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="install-genewalkr">Install genewalkR<a class="anchor" aria-label="anchor" href="#install-genewalkr"></a>
+<h3 id="from-source">From source<a class="anchor" aria-label="anchor" href="#from-source"></a>
 </h3>
-<p>You can install from R-universe:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
-<span>  <span class="st">'genewalkR'</span>, </span>
-<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'https://gregorlueg.r-universe.dev'</span>, <span class="st">'https://cloud.r-project.org'</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>Or from source which will compile all the Rust.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># From GitHub</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"GregorLueg/genewalkR"</span><span class="op">)</span></span></code></pre></div>
+<p>That compiles all of the Rust crates from scratch, so you need Rust first.</p>
+<p><strong>macOS and Linux:</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--proto</span> <span class="st">'=https'</span> <span class="at">--tlsv1.2</span> <span class="at">-sSf</span> https://sh.rustup.rs <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div>
+<p><strong>Windows:</strong></p>
+<p>Download and run the installer from <a href="https://rustup.rs/" class="external-link">rustup.rs</a>.</p>
+<p>Restart your terminal, check <code>rustc --version</code> reports 1.90 or newer, then:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"bixverse/genewalkR"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
-<h2 id="how-to-use-the-package">How to use the package<a class="anchor" aria-label="anchor" href="#how-to-use-the-package"></a>
+<h2 id="how-to-use-the-package--">How to use the package … ?<a class="anchor" aria-label="anchor" href="#how-to-use-the-package--"></a>
 </h2>
-<p>Please refer to the <a href="https://gregorlueg.github.io/genewalkR/">package website</a>. Vignettes and function definitions are provided there. If you run into issues, please use GitHub issues.</p>
-<p>Working with an LLM coding agent? <code><a href="reference/install_agent_skill.html">install_agent_skill()</a></code> drops a genewalkR skill into your agent set up so it stops guessing at the API.</p>
+<p>Please check out the <a href="https://bixverse.github.io/genewalkR/">website</a>, it has the vignettes and the function reference. If you run into issues, please use GitHub issues.</p>
+<p>Working with an LLM coding agent? <code><a href="reference/install_agent_skill.html">install_agent_skill()</a></code> drops a genewalkR skill into your agent set up so it stops guessing at the API. The same skill is also in <a href="https://github.com/bixverse/skills" class="external-link">bixverse/skills</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="roadmap">Roadmap<a class="anchor" aria-label="anchor" href="#roadmap"></a>
 </h2>
-<p>While more complex graph neural networks that leverage edge and node information are in vogue at the moment, some simple methods in times tend to do quite well themselves, while not necessitating massive amounts of (GPU) compute. metapath2vec and the diffusion profiles are the first steps in that direction: heterogeneous graphs, still on CPU. A few additional graph-based methods are also already implemented in <a href="https://github.com/GregorLueg/bixverse" class="external-link">bixverse</a>, here more with focus on PageRank-based ones and a lot of methods that use kNN graphs in some colour or shape (specifically for single cell).</p>
+<p>While more complex graph neural networks that use edge and node information are in vogue at the moment, some simple methods at times tend to do quite well themselves, while not necessitating massive amounts of (GPU) compute. metapath2vec and the diffusion profiles are the first steps in that direction: heterogeneous graphs, still on CPU. A few additional graph-based methods are also already implemented in <a href="https://github.com/GregorLueg/bixverse" class="external-link">bixverse</a>, there with more focus on PageRank-based ones and a lot of methods that use kNN graphs in some colour or shape (specifically for single cell).</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
@@ -151,9 +155,21 @@
 <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
 <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
 <p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+<hr>
+<p align="center">
+<a href="https://github.com/bixverse" class="external-link"> <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-dark.png"><img alt="Part of bixverse" src="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-light.png" width="240"></picture></a>
+</p>
 </div>
 </div>
-  </main><aside class="col-md-3"><div class="license">
+  </main><aside class="col-md-3"><div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/bixverse/genewalkR/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/bixverse/genewalkR/issues" class="external-link">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li>

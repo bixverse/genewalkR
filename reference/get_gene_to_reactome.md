@@ -20,4 +20,4 @@ data.table with the Reactome to gene edges
 
 ## Details
 
-The data is extracted from the OpenTargets release `26.03`
+The data is extracted from the OpenTargets release `26.12`

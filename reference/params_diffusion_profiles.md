@@ -1,7 +1,7 @@
 # Wrapper function for the diffusion profile parameters
 
 Parameters for
-[`generate_profiles()`](https://gregorlueg.github.io/genewalkR/reference/generate_profiles.md),
+[`generate_profiles()`](https://bixverse.github.io/genewalkR/reference/generate_profiles.md),
 i.e. the constrained personalised PageRank behind the diffusion profiles
 of Ruiz et al.
 

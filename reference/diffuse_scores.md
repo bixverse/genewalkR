@@ -1,7 +1,7 @@
 # Run diffusion scoring
 
 Diffuses input scores over the precomputed kernel. Requires
-[`build_kernel()`](https://gregorlueg.github.io/genewalkR/reference/build_kernel.md)
+[`build_kernel()`](https://bixverse.github.io/genewalkR/reference/build_kernel.md)
 to have been called first.
 
 ## Usage

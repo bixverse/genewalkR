@@ -16,7 +16,7 @@ DiffusionScores(graph)
 
   An igraph object with vertex names. An optional `"weight"` edge
   attribute (non-negative) is used as edge weights by
-  [`build_kernel()`](https://gregorlueg.github.io/genewalkR/reference/build_kernel.md).
+  [`build_kernel()`](https://bixverse.github.io/genewalkR/reference/build_kernel.md).
 
 ## Value
 
@@ -31,7 +31,7 @@ An initialised `DiffusionScores` object.
 - kernel_pointer:
 
   External pointer to the Rust `DiffusionKernel`. `NULL` until
-  [`build_kernel()`](https://gregorlueg.github.io/genewalkR/reference/build_kernel.md)
+  [`build_kernel()`](https://bixverse.github.io/genewalkR/reference/build_kernel.md)
   is called.
 
 - scores:

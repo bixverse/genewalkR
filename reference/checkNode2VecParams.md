@@ -1,9 +1,9 @@
 # Check node2vec parameters
 
 Checkmate extension for the output of
-[`params_genewalk()`](https://gregorlueg.github.io/genewalkR/reference/params_genewalk.md)
+[`params_genewalk()`](https://bixverse.github.io/genewalkR/reference/params_genewalk.md)
 and
-[`params_node2vec()`](https://gregorlueg.github.io/genewalkR/reference/params_node2vec.md).
+[`params_node2vec()`](https://bixverse.github.io/genewalkR/reference/params_node2vec.md).
 
 ## Usage
 

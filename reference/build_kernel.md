@@ -26,7 +26,7 @@ build_kernel(
 - object:
 
   A `DiffusionScores` object, see
-  [`DiffusionScores()`](https://gregorlueg.github.io/genewalkR/reference/DiffusionScores.md).
+  [`DiffusionScores()`](https://bixverse.github.io/genewalkR/reference/DiffusionScores.md).
 
 - kernel:
 
@@ -37,7 +37,7 @@ build_kernel(
 - kernel_params:
 
   Named list. Kernel-specific parameters, see
-  [`params_kernel()`](https://gregorlueg.github.io/genewalkR/reference/params_kernel.md).
+  [`params_kernel()`](https://bixverse.github.io/genewalkR/reference/params_kernel.md).
 
 - normalised:
 

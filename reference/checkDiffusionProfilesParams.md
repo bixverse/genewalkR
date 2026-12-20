@@ -1,7 +1,7 @@
 # Check diffusion profile parameters
 
 Checkmate extension for the output of
-[`params_diffusion_profiles()`](https://gregorlueg.github.io/genewalkR/reference/params_diffusion_profiles.md).
+[`params_diffusion_profiles()`](https://bixverse.github.io/genewalkR/reference/params_diffusion_profiles.md).
 
 ## Usage
 

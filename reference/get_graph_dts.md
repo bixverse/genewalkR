@@ -13,7 +13,7 @@ get_graph_dts(object, which = NULL)
 - object:
 
   An `EmbedDrift` object, see
-  [`EmbedDrift()`](https://gregorlueg.github.io/genewalkR/reference/EmbedDrift.md).
+  [`EmbedDrift()`](https://bixverse.github.io/genewalkR/reference/EmbedDrift.md).
 
 - which:
 

@@ -24,7 +24,7 @@ synthetic_genewalk_data(data_params = params_genewalk_data(), seed = 42L)
 - data_params:
 
   Named list. Return from
-  [`params_genewalk_data()`](https://gregorlueg.github.io/genewalkR/reference/params_genewalk_data.md).
+  [`params_genewalk_data()`](https://bixverse.github.io/genewalkR/reference/params_genewalk_data.md).
 
 - seed:
 

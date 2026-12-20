@@ -22,7 +22,7 @@ calculate_genewalk_stats(object, .verbose = TRUE)
 - object:
 
   The `GeneWalk` object containing actual and permuted embeddings. See
-  [`GeneWalk()`](https://gregorlueg.github.io/genewalkR/reference/GeneWalk.md).
+  [`GeneWalk()`](https://bixverse.github.io/genewalkR/reference/GeneWalk.md).
 
 - .verbose:
 

@@ -1,7 +1,7 @@
 # Check GeneWalk data parameters
 
 Checkmate extension for the output of
-[`params_genewalk_data()`](https://gregorlueg.github.io/genewalkR/reference/params_genewalk_data.md).
+[`params_genewalk_data()`](https://bixverse.github.io/genewalkR/reference/params_genewalk_data.md).
 
 ## Usage
 

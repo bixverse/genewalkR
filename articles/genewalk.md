@@ -45,12 +45,12 @@ str(gene_walk_syn_data)
 #>   ..$ from: chr [1:8237] "term_0001" "term_0001" "term_0002" "term_0002" ...
 #>   ..$ to  : chr [1:8237] "term_0002" "term_0003" "term_0004" "term_0005" ...
 #>   ..$ type: chr [1:8237] "hierarchy" "hierarchy" "hierarchy" "hierarchy" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55f2d1053e20> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55ec98187e20> 
 #>  $ gene_to_pathways:Classes 'data.table' and 'data.frame':   6399 obs. of  3 variables:
 #>   ..$ from: chr [1:6399] "gene_signal_0001" "gene_signal_0001" "gene_signal_0001" "gene_signal_0001" ...
 #>   ..$ to  : chr [1:6399] "term_0025" "term_0019" "term_0024" "term_0017" ...
 #>   ..$ type: chr [1:6399] "part_of" "part_of" "part_of" "part_of" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55f2d1053e20> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55ec98187e20> 
 #>  $ gene_ids        : chr [1:444] "gene_signal_0001" "gene_signal_0002" "gene_signal_0003" "gene_signal_0004" ...
 #>  $ pathway_ids     : chr [1:355] "term_0001" "term_0002" "term_0003" "term_0004" ...
 ```
@@ -96,7 +96,7 @@ This function here generates the node2vec embedding based on the
 network. To avoid instability issues due to the [Hogwild!-type
 SGD](https://arxiv.org/abs/1106.5730) used, we limit the threads to `1L`
 here via
-[`params_genewalk()`](https://gregorlueg.github.io/genewalkR/reference/params_genewalk.md).
+[`params_genewalk()`](https://bixverse.github.io/genewalkR/reference/params_genewalk.md).
 If you want to do fast testing (for parameter optimisation), you can
 increase this to more. Initially, we generate `n_graph` initial
 representations. The authors of the original work default to `3L` here.
@@ -269,7 +269,7 @@ Let’s use the Gene Ontology and combined network for this example. If
 you do this for the first time, the database will be downloaded into
 your cache. If you wish to reset the DB and re-download it (for example
 for a new release), you can use
-[`reload_db()`](https://gregorlueg.github.io/genewalkR/reference/reload_db.md).
+[`reload_db()`](https://bixverse.github.io/genewalkR/reference/reload_db.md).
 
 ``` r
 
@@ -279,7 +279,7 @@ gw_factory$add_pathways() # will add GO to the builder
 gw_factory$add_ppi(source = "combined") # will add the combined one
 gw_factory$build() # will load the data into the factory
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -287,7 +287,7 @@ gw_factory$build() # will load the data into the factory
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -295,7 +295,7 @@ gw_factory$build() # will load the data into the factory
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -303,7 +303,7 @@ gw_factory$build() # will load the data into the factory
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -311,14 +311,14 @@ gw_factory$build() # will load the data into the factory
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> Built network with 2329388 edges and 61253 nodes
+#> Built network with 2361895 edges and 61141 nodes
 ```
 
 The idea of the factory is to easily iterate through various bags of
@@ -337,10 +337,10 @@ myc_gwn <- gw_factory$create_for_genes(genes = myc_genes$ensembl_gene)
 myc_gwn
 #> GeneWalk
 #>   Represented genes ENSG00000004779 | ENSG00000013275 | ENSG00000041357 ; Total of 200 genes. 
-#>   Number of edges: 84150 
+#>   Number of edges: 84231 
 #>   Edge distribution:
-#>     Interaction (5359)
-#>     Part of (5159)
+#>     Interaction (5464)
+#>     Part of (5135)
 #>     Hierarchy (73632)
 #>   Embedding generated: no 
 #>   Permutations generated: no 
@@ -363,11 +363,11 @@ check_degree_distribution(myc_gwn)
 #> 
 #> --- interaction ---
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>    1.00   30.00   50.00   53.86   70.00  240.00
+#>    2.00   29.50   52.00   54.91   71.00  241.00
 #> 
 #> --- part_of ---
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>   1.000   1.000   1.000   5.431   4.000 194.000
+#>   1.000   1.000   1.000   5.417   4.000 194.000
 ```
 
 We can appreciate quite a few interactions between the genes and also
@@ -456,7 +456,7 @@ gene_symbol_translation <- setNames(
 # get the go data
 go_info <- get_gene_ontology_info()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -475,42 +475,42 @@ myc_gwn_res_translated <- copy(myc_gwn_res)[, `:=`(
 )]
 
 head(myc_gwn_res_translated, 10L)
-#>       gene                                     pathway similarity      sem_sim
-#>     <char>                                      <char>      <num>        <num>
-#>  1: TXNL4A                    precatalytic spliceosome  0.9970149 0.0006540579
-#>  2:  RPS10                          cytosolic ribosome  0.9967450 0.0001772282
-#>  3: SNRPB2                    precatalytic spliceosome  0.9960024 0.0012732309
-#>  4:  RPL18           cytosolic large ribosomal subunit  0.9957134 0.0015945207
-#>  5:   MCM5                 3'-5' DNA helicase activity  0.9956955 0.0012088962
-#>  6:   MCM6 single-stranded 3'-5' DNA helicase activity  0.9956378 0.0007531514
-#>  7: SNRPB2      post-mRNA release spliceosomal complex  0.9955702 0.0017411232
-#>  8: TXNL4A            U2-type precatalytic spliceosome  0.9950254 0.0022140394
-#>  9:  SRSF3                               nuclear speck  0.9949848 0.0004358542
-#> 10: SNRPB2             U2-type prespliceosome assembly  0.9949528 0.0013939951
+#>        gene                                pathway similarity      sem_sim
+#>      <char>                                 <char>      <num>        <num>
+#>  1:  TXNL4A               precatalytic spliceosome  0.9966506 0.0003399879
+#>  2:   PCBP1                          nuclear speck  0.9963394 0.0007648019
+#>  3:  SNRPB2 post-mRNA release spliceosomal complex  0.9957828 0.0010499141
+#>  4:   RPS10                     cytosolic ribosome  0.9955263 0.0009308626
+#>  5: HNRNPA3                    mRNA 3'-UTR binding  0.9954131 0.0010467667
+#>  6:  TXNL4A       U2-type precatalytic spliceosome  0.9949675 0.0009979683
+#>  7:  SNRPB2               precatalytic spliceosome  0.9948903 0.0014881005
+#>  8:   SRSF3                          nuclear speck  0.9947611 0.0005994418
+#>  9:    MCM5            3'-5' DNA helicase activity  0.9947607 0.0027837639
+#> 10:    MCM5  single-stranded DNA helicase activity  0.9947512 0.0011862267
 #>         avg_pval pval_ci_lower pval_ci_upper avg_global_fdr global_fdr_ci_lower
 #>            <num>         <num>         <num>          <num>               <num>
-#>  1: 5.445034e-13  1.007632e-19  2.942383e-06   6.572533e-11        2.928259e-17
-#>  2: 1.482964e-09  2.744302e-16  8.013629e-03   1.094442e-07        4.117376e-14
-#>  3: 1.482964e-09  2.744302e-16  8.013629e-03   1.094442e-07        4.117376e-14
-#>  4: 5.445034e-13  1.007632e-19  2.942383e-06   6.442250e-11        2.985069e-17
-#>  5: 5.445034e-13  1.007632e-19  2.942383e-06   6.572533e-11        2.928259e-17
-#>  6: 4.038136e-06  4.038136e-06  4.038136e-06   2.003709e-04        1.839998e-04
-#>  7: 1.868418e-09  2.743568e-16  1.272425e-02   1.203305e-07        6.313149e-14
-#>  8: 1.868418e-09  2.743568e-16  1.272425e-02   1.094442e-07        4.117376e-14
-#>  9: 4.038136e-06  4.038136e-06  4.038136e-06   2.003709e-04        1.839998e-04
-#> 10: 1.868418e-09  2.743568e-16  1.272425e-02   1.094442e-07        4.117376e-14
+#>  1: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  2: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  3: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  4: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  5: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  6: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  7: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  8: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
+#>  9: 5.445686e-13  1.007516e-19  2.943427e-06   1.473686e-11        3.269749e-18
+#> 10: 1.000000e-16  1.000000e-16  1.000000e-16   5.359057e-15        3.903547e-15
 #>     global_fdr_ci_upper avg_gene_fdr gene_fdr_ci_lower gene_fdr_ci_upper
 #>                   <num>        <num>             <num>             <num>
-#>  1:        0.0001475218 2.803985e-12      4.449015e-19      1.767208e-05
-#>  2:        0.2909140094 1.053574e-08      1.176440e-15      9.435390e-02
-#>  3:        0.2909140094 6.261921e-09      6.462984e-16      6.067114e-02
-#>  4:        0.0001390339 6.401967e-12      7.803382e-19      5.252233e-05
-#>  5:        0.0001475218 4.535113e-12      6.984626e-19      2.944645e-05
-#>  6:        0.0002181987 7.055274e-05      5.413368e-05      9.195178e-05
-#>  7:        0.2293533249 8.193580e-09      3.053725e-15      2.198454e-02
-#>  8:        0.2909140094 5.900799e-09      9.582471e-16      3.633658e-02
-#>  9:        0.0002181987 2.422882e-05      1.105821e-05      5.308597e-05
-#> 10:        0.2909140094 6.485748e-09      6.473764e-16      6.497755e-02
+#>  1:        7.357281e-15 3.641589e-16      3.147577e-16      4.213136e-16
+#>  2:        7.357281e-15 1.900000e-15      1.900000e-15      1.900000e-15
+#>  3:        7.357281e-15 5.057069e-16      2.706005e-16      9.450812e-16
+#>  4:        7.357281e-15 9.495085e-16      6.280981e-16      1.435391e-15
+#>  5:        7.357281e-15 9.000000e-16      9.000000e-16      9.000000e-16
+#>  6:        7.357281e-15 3.641589e-16      3.147577e-16      4.213136e-16
+#>  7:        7.357281e-15 5.057069e-16      2.706005e-16      9.450812e-16
+#>  8:        7.357281e-15 8.646841e-16      4.305448e-16      1.736587e-15
+#>  9:        6.641944e-05 3.193965e-12      5.211300e-19      1.957556e-05
+#> 10:        7.357281e-15 1.264588e-15      8.288495e-16      1.929401e-15
 ```
 
 Why is so much significant here? Is this not just pathway enrichment?
@@ -527,7 +527,7 @@ enrichment. Nonetheless, let’s check what happens with noisy data…
 genes <- get_gene_info() %>%
   .[biotype == "protein_coding"]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -540,19 +540,20 @@ set.seed(123L)
 random_gene_set <- sample(genes$ensembl_id, 200L)
 
 random_gwn <- gw_factory$create_for_genes(genes = random_gene_set)
-#> Warning in get_gw_data_filtered.DataBuilder(x = private$gene_walk_data, : 8
-#> gene(s) had no edges in the network and were excluded: ENSG00000285943,
-#> ENSG00000255524, ENSG00000291239, ENSG00000064489, ENSG00000203783,
-#> ENSG00000283977, ENSG00000278289, ENSG00000269590
+#> Warning in get_gw_data_filtered.DataBuilder(x = private$gene_walk_data, : 13
+#> gene(s) had no edges in the network and were excluded: ENSG00000289731,
+#> ENSG00000283239, ENSG00000257950, ENSG00000183889, ENSG00000289710,
+#> ENSG00000288646, ENSG00000277611, ENSG00000251349, ENSG00000290146,
+#> ENSG00000248643, ENSG00000188199, ENSG00000289325, ENSG00000288677
 
 # we can appreciate that we only have very few interactions between the genes
 random_gwn
 #> GeneWalk
-#>   Represented genes ENSG00000000419 | ENSG00000008441 | ENSG00000011052 ; Total of 192 genes. 
-#>   Number of edges: 76503 
+#>   Represented genes ENSG00000002822 | ENSG00000006534 | ENSG00000064218 ; Total of 187 genes. 
+#>   Number of edges: 76476 
 #>   Edge distribution:
-#>     Interaction (202)
-#>     Part of (2669)
+#>     Interaction (222)
+#>     Part of (2622)
 #>     Hierarchy (73632)
 #>   Embedding generated: no 
 #>   Permutations generated: no 
@@ -619,7 +620,7 @@ terms of the internally stored Reactome data.
 # package
 reactome_genes <- get_gene_to_reactome()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -628,7 +629,7 @@ reactome_genes <- get_gene_to_reactome()
 #> ℹ See ?duckdb_storage for details and alternatives.
 reactome_ppi <- get_interactions_reactome()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -637,7 +638,7 @@ reactome_ppi <- get_interactions_reactome()
 #> ℹ See ?duckdb_storage for details and alternatives.
 reactome_hierarchy <- get_reactome_hierarchy(relationship = "parent_of")
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpM2HJ8P/duckdb
+#> ℹ /tmp/Rtmpv8FYZV/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -660,12 +661,12 @@ verification:
 get_gw_data(data_builder) %>% head()
 #>               from              to        type
 #>             <char>          <char>      <char>
-#> 1: ENSG00000010610 ENSG00000160654 interaction
-#> 2: ENSG00000278637 ENSG00000203811 interaction
-#> 3: ENSG00000287080 ENSG00000276966 interaction
-#> 4: ENSG00000134086 ENSG00000116016 interaction
-#> 5: ENSG00000275379 ENSG00000132522 interaction
-#> 6: ENSG00000169375 ENSG00000197153 interaction
+#> 1: ENSG00000164692 ENSG00000149380 interaction
+#> 2: ENSG00000164692 ENSG00000185624 interaction
+#> 3: ENSG00000164776 ENSG00000102893 interaction
+#> 4: ENSG00000164815 ENSG00000115942 interaction
+#> 5: ENSG00000164850 ENSG00000186469 interaction
+#> 6: ENSG00000164867 ENSG00000152465 interaction
 ```
 
 If you want to subset to your bag of genes of interest, you can run the
@@ -679,18 +680,18 @@ gwr_data <- get_gw_data_filtered(data_builder, genes_of_interest)
 
 str(gwr_data)
 #> List of 4
-#>  $ gwn                 :Classes 'data.table' and 'data.frame':   4078 obs. of  3 variables:
-#>   ..$ from: chr [1:4078] "ENSG00000141027" "ENSG00000198911" "ENSG00000204231" "ENSG00000066136" ...
-#>   ..$ to  : chr [1:4078] "ENSG00000186350" "ENSG00000198911" "ENSG00000132522" "ENSG00000198911" ...
-#>   ..$ type: chr [1:4078] "interaction" "interaction" "interaction" "interaction" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55f2d1053e20> 
-#>  $ genes_to_pathways   :Classes 'data.table' and 'data.frame':   917 obs. of  3 variables:
-#>   ..$ from: chr [1:917] "ENSG00000101255" "ENSG00000101255" "ENSG00000101255" "ENSG00000101255" ...
-#>   ..$ to  : chr [1:917] "R-HSA-1989781" "R-HSA-9633012" "R-HSA-9648895" "R-HSA-5218920" ...
-#>   ..$ type: chr [1:917] "part_of" "part_of" "part_of" "part_of" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55f2d1053e20> 
-#>  $ represented_genes   : chr [1:116] "ENSG00000141027" "ENSG00000198911" "ENSG00000204231" "ENSG00000066136" ...
-#>  $ represented_pathways: chr [1:2883] "R-HSA-1989781" "R-HSA-9633012" "R-HSA-9648895" "R-HSA-5218920" ...
+#>  $ gwn                 :Classes 'data.table' and 'data.frame':   4116 obs. of  3 variables:
+#>   ..$ from: chr [1:4116] "ENSG00000177565" "ENSG00000186350" "ENSG00000196498" "ENSG00000196498" ...
+#>   ..$ to  : chr [1:4116] "ENSG00000186951" "ENSG00000141027" "ENSG00000025434" "ENSG00000177565" ...
+#>   ..$ type: chr [1:4116] "interaction" "interaction" "interaction" "interaction" ...
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55ec98187e20> 
+#>  $ genes_to_pathways   :Classes 'data.table' and 'data.frame':   944 obs. of  3 variables:
+#>   ..$ from: chr [1:944] "ENSG00000001167" "ENSG00000001167" "ENSG00000001167" "ENSG00000001167" ...
+#>   ..$ to  : chr [1:944] "R-HSA-1989781" "R-HSA-2426168" "R-HSA-380994" "R-HSA-381183" ...
+#>   ..$ type: chr [1:944] "part_of" "part_of" "part_of" "part_of" ...
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x55ec98187e20> 
+#>  $ represented_genes   : chr [1:118] "ENSG00000177565" "ENSG00000186350" "ENSG00000196498" "ENSG00000198911" ...
+#>  $ represented_pathways: chr [1:2889] "R-HSA-1989781" "R-HSA-2426168" "R-HSA-380994" "R-HSA-381183" ...
 ```
 
 The data can be easily supplied now:

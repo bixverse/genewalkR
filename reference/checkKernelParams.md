@@ -1,7 +1,7 @@
 # Check kernel parameters
 
 Checkmate extension for the output of
-[`params_kernel()`](https://gregorlueg.github.io/genewalkR/reference/params_kernel.md).
+[`params_kernel()`](https://bixverse.github.io/genewalkR/reference/params_kernel.md).
 
 ## Usage
 

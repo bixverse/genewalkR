@@ -13,9 +13,9 @@ get_stats(object)
 - object:
 
   The `GeneWalk` (see
-  [`GeneWalk()`](https://gregorlueg.github.io/genewalkR/reference/GeneWalk.md))
+  [`GeneWalk()`](https://bixverse.github.io/genewalkR/reference/GeneWalk.md))
   or `EmbedDrift` class (see
-  [`EmbedDrift()`](https://gregorlueg.github.io/genewalkR/reference/EmbedDrift.md)).
+  [`EmbedDrift()`](https://bixverse.github.io/genewalkR/reference/EmbedDrift.md)).
 
 ## Value
 
