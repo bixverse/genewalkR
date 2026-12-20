@@ -103,7 +103,7 @@ returning a new object with more properties filled in:
   [`calculate_profile_distances()`](https://gregorlueg.github.io/genewalkR/reference/calculate_profile_distances.md).
 
 Class definitions and their getters sit in `R/classes.R`.
-[`S7::methods_register()`](https://rconsortium.github.io/S7/reference/methods_register.html)
+[`S7::methods_register()`](https://rconsortium.github.io/S7/reference/S7_on_load.html)
 runs in `R/zzz.R`.
 
 `GeneWalkGenerator` (R6, `R/classes.R`) is the network factory: add

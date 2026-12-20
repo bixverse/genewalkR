@@ -198,7 +198,7 @@ gene_gene <- get_interactions_reactome()[, .(
 #> Downloading database...
 #> Download complete
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp81G0gi/duckdb
+#> ℹ /tmp/RtmpD0iDsx/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -210,7 +210,7 @@ gene_pathway <- get_gene_to_reactome()[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp81G0gi/duckdb
+#> ℹ /tmp/RtmpD0iDsx/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -222,7 +222,7 @@ pathway_pathway <- get_reactome_hierarchy("child_of")[, .(
   to = as.character(to)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp81G0gi/duckdb
+#> ℹ /tmp/RtmpD0iDsx/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -288,7 +288,7 @@ pathway_labels <- get_reactome_info()[, .(
   label = as.character(reactome_name)
 )]
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmp81G0gi/duckdb
+#> ℹ /tmp/RtmpD0iDsx/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -324,7 +324,7 @@ tictoc <- system.time(
 
 tictoc
 #>    user  system elapsed 
-#>  92.920   0.243  23.782
+#>  68.889   0.507  18.072
 ```
 
 A few seconds. Blazingly fast.
