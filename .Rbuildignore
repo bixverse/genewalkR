@@ -15,3 +15,6 @@
 ^\.github$
 ^[.]?air[.]toml$
 ^\.vscode$
+^AGENTS\.md$
+^CLAUDE\.md$
+^\.claude$

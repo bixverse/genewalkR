@@ -18,7 +18,9 @@ download_data <- function(target_path) {
     target_path
   )
 
-  system(cmd)
+  if (system(cmd) != 0) {
+    stop("Downloading the data failed, see the output above.")
+  }
 }
 
 #' Helper function to download the pathway commons data
@@ -383,7 +385,7 @@ ingest_gene_ontology_relations <- function(obo_list) {
   checkmate::assertList(obo_list)
   checkmate::checkNames(names(obo_list), must.include = c("names", "namespace"))
 
-  go_data_parsed$term_relations
+  obo_list$term_relations
 }
 
 ### interactions ---------------------------------------------------------------

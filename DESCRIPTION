@@ -2,7 +2,7 @@ Package: genewalkR
 Title: 
     Graph-based computational algorithms in R, including diffusions and small 
     neural networks like node2vec.
-Version: 0.2.3
+Version: 0.2.4
 Authors@R: 
     c(
     person(
@@ -52,5 +52,6 @@ Suggests:
     tinytest
 VignetteBuilder: quarto
 LazyData: true
-URL: https://gregorlueg.github.io/genewalkR/
-Config/roxygen2/version: 8.1.0
+URL: https://bixverse.github.io/genewalkR/, https://github.com/bixverse/genewalkR
+BugReports: https://github.com/bixverse/genewalkR/issues
+Config/roxygen2/version: 8.1.1

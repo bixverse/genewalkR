@@ -7,7 +7,7 @@ Binaries from r-universe, no Rust needed:
 ```r
 install.packages(
   "genewalkR",
-  repos = c("https://gregorlueg.r-universe.dev", "https://cloud.r-project.org")
+  repos = c("https://bixverse.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
 
@@ -21,7 +21,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```r
 install.packages("rextendr")
-remotes::install_github("GregorLueg/genewalkR")
+remotes::install_github("bixverse/genewalkR")
 ```
 
 `configure` checks that `cargo` and `rustc` are on the `PATH` and fails early if
@@ -30,7 +30,7 @@ while.
 
 ## The database
 
-The `get_*` data accessors and `GeneWalkGenerator` read a DuckDB file (~200 MB
+The `get_*` data accessors and `GeneWalkGenerator` read a DuckDB file (~150 MB
 on disk) that is downloaded from a GitHub release on first use into
 `tools::R_user_dir("genewalkR", "cache")`. No network, no DB. The methods
 themselves (GeneWalk on your own tables, node2vec, diffusion) do not need it.

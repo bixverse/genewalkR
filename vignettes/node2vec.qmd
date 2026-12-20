@@ -78,7 +78,7 @@ plot(g, vertex.label = NA)
 
 You can appreciate a nice barbell graph with two distinct groups. Now let's
 run node2vec on this data. The node2vec implementation is based on
-[node2vec-rs](https://github.com/GregorLueg/node2vec-rs), a Rust-based
+[node2vec-rs](https://github.com/bixverse/node2vec-rs), a Rust-based
 implementation of node2vec. In its default setting, we use a HIGHLY optimised
 version that runs on the CPU with SIMD-acceleration and a RWlock free version
 of SGD - known as [Hogwild!](https://arxiv.org/abs/1106.5730). This approach

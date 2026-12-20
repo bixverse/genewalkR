@@ -1,3 +1,11 @@
+# genewalkR 0.2.4
+
+- Fixes the Windows build with rustc 1.100 and newer.
+- New data release with OpenTargets 26.12, which moves STRING from 12.0 to 12.5.
+  Results based on the STRING or combined network will differ. Run `reload_db()`
+  to get it.
+- The package moved to the [bixverse](https://github.com/bixverse) organisation.
+
 # genewalkR 0.2.3
 
 - Agent skill: `install_agent_skill()` copies a skill into Claude Code, Codex
