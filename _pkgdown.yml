@@ -1,4 +1,4 @@
-url: https://gregorlueg.github.io/genewalkR/
+url: https://bixverse.github.io/genewalkR/
 
 template:
   bootstrap: 5
@@ -23,7 +23,7 @@ navbar:
   components:
     github:
       icon: fab fa-github
-      href: https://github.com/GregorLueg/genewalkR
+      href: https://github.com/bixverse/genewalkR
       aria-label: GitHub
 
 articles:
